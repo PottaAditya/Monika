@@ -1,0 +1,55 @@
+body {
+    margin: 0;
+    background-color: black;
+    transition: background 0.1s;
+}
+
+.isi {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+img {
+    width: 400px;
+    height: auto;
+    transition: transform 0.1s, filter 0.1s;
+}
+
+
+.glitch-img {
+    animation: glitch-move 0.1s infinite;
+    filter: hue-rotate(0deg);
+}
+
+@keyframes glitch-move {
+    0%   { transform: translate(0px, 0px) rotate(0deg); filter: hue-rotate(0deg);}
+    20%  { transform: translate(-8px, 5px) rotate(-2deg); filter: hue-rotate(90deg);}
+    40%  { transform: translate(5px, -5px) rotate(1deg); filter: hue-rotate(180deg);}
+    60%  { transform: translate(-5px, -8px) rotate(-1deg); filter: hue-rotate(270deg);}
+    80%  { transform: translate(7px, 7px) rotate(2deg); filter: hue-rotate(360deg);}
+    100% { transform: translate(0px, 0px) rotate(0deg); filter: hue-rotate(0deg);}
+}
+
+
+p {
+    position: absolute;
+    bottom: 420px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 18px;
+    max-width: 90%;
+    width: 90%;
+    text-align: center;
+    z-index: 2;
+    transition: transform 0.1s, color 0.1s;
+}

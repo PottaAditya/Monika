@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="isi">
+      <img
+        id="img"
+        src="monika.png"
+        alt=""
+      />
+      <p id="text"></p>
+    </div>
+  </body>
+  <script>
+    const img = document.getElementById("img");
+    const content = document.getElementById("text");
+    let glitch = false;
+    let textInterval;
+
+    const chars = "!@#$%^&*()_+=-<>?/{}[]";
+    const dialogs = [
+      "Wonderhoy",
+      "Jokwi",
+      "Nice to see you!",
+      "Watch out!",
+      "This Action Has Consequences",
+    ];
+
+    function glitchText(original) {
+      return original
+        .split("")
+        .map((c) =>
+          Math.random() > 0.6
+            ? chars[Math.floor(Math.random() * chars.length)]
+            : c,
+        )
+        .join("");
+    }
+
+    img.addEventListener("dblclick", () => {
+      glitch = !glitch;
+
+      if (glitch) {
+        img.src = "MonikaGlitch.jpg";
+        img.classList.add("glitch-img");
+        textInterval = setInterval(() => {
+          content.textContent = glitchText("WHAT ARE YOU DOING");
+          content.style.transform = `translateX(-50%) translate(${Math.random() * 10 - 5}px, ${Math.random() * 10 - 5}px)`;
+        }, 200);
+      }
+    });
+
+    let dialogIndex = 0;
+
+    img.addEventListener("click", () => {
+      if (
+        img.src.includes(
+          "monika.png",
+        )
+      ) {
+        content.textContent = dialogs[dialogIndex];
+        dialogIndex++;
+        if (dialogIndex >= dialogs.length) dialogIndex = 0;
+      }
+    });
+  </script>
+</html>
